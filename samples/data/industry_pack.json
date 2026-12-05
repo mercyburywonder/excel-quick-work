@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "seed": 20251201,
+  "notice": "全部为合成数据，不含真实个人或企业信息；仅用于演示与测试。",
+  "industries": [
+    {
+      "id": "retail",
+      "label": "零售门店",
+      "industry": "零售",
+      "description": "门店/电商/社群三渠道零售订单，含门店、商品维表与脏数据版本。",
+      "tables": [
+        {
+          "file": "retail_sales.csv",
+          "role": "fact",
+          "rows": 720,
+          "keys": [
+            "store_id",
+            "product_id"
+          ]
+        },
+        {
+          "file": "retail_stores.csv",
+          "role": "dimension",
+          "rows": 8,
+          "key": "store_id"
+        },
+        {
+          "file": "retail_products.csv",
+          "role": "dimension",
+          "rows": 12,
+          "key": "product_id"
+        },
+        {
+          "file": "retail_sales_dirty.csv",
+          "role": "dirty",
+          "rows": 280
+        }
+      ],
+      "analyses": [
+        "区域×渠道销售透视",
+        "门店坪效/客单价",
+        "商品毛利贡献",
+        "清洗后异常订单复盘"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "label": "医院运营",
+      "industry": "医药",
+      "description": "640 次住院就诊记录，含科室维表、住院日、费用、再入院与满意度。",
+      "tables": [
+        {
+          "file": "healthcare_encounters.csv",
+          "role": "fact",
+          "rows": 640,
+          "keys": [
+            "department_id"
+          ]
+        },
+        {
+          "file": "healthcare_departments.csv",
+          "role": "dimension",
+          "rows": 7,
+          "key": "department_id"
+        }
+      ],
+      "analyses": [
+        "科室平均住院日/费用",
+        "年龄与再入院风险",
+        "医保类型差异",
+        "满意度分布"
+      ]
+    },
+    {
+      "id": "saas",
+      "label": "SaaS 订阅",
+      "industry": "互联网",
+      "description": "80 个企业客户 12 个月订阅明细，含套餐、席位、MRR、流失与工单。",
+      "tables": [
+        {
+          "file": "saas_subscriptions.csv",
+          "role": "fact",
+          "rows": 916,
+          "keys": [
+            "plan_id"
+          ]
+        },
+        {
+          "file": "saas_plans.csv",
+          "role": "dimension",
+          "rows": 5,
+          "key": "plan_id"
+        }
+      ],
+      "analyses": [
+        "MRR 月度趋势",
+        "套餐/区域流失对比",
+        "工单数与满意度",
+        "席位扩张与降价"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "label": "制造质量",
+      "industry": "制造",
+      "description": "560 个生产批次，含产线、操作员、良率、停机、温度压力与能耗。",
+      "tables": [
+        {
+          "file": "manufacturing_batches.csv",
+          "role": "fact",
+          "rows": 560,
+          "keys": [
+            "line_id",
+            "operator_id"
+          ]
+        },
+        {
+          "file": "manufacturing_lines.csv",
+          "role": "dimension",
+          "rows": 5,
+          "key": "line_id"
+        },
+        {
+          "file": "manufacturing_operators.csv",
+          "role": "dimension",
+          "rows": 12,
+          "key": "operator_id"
+        }
+      ],
+      "analyses": [
+        "产线缺陷率对比",
+        "班次/技能与质量",
+        "停机与能耗",
+        "温压异常批次"
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "财务经营",
+      "industry": "财务",
+      "description": "900 笔收入/成本/费用流水，含科目维表、预算、币种与状态。",
+      "tables": [
+        {
+          "file": "finance_transactions.csv",
+          "role": "fact",
+          "rows": 900,
+          "keys": [
+            "account_id"
+          ]
+        },
+        {
+          "file": "finance_accounts.csv",
+          "role": "dimension",
+          "rows": 10,
+          "key": "account_id"
+        }
+      ],
+      "analyses": [
+        "部门收入成本",
+        "预算执行率",
+        "费用结构",
+        "异常大额交易"
+      ]
+    },
+    {
+      "id": "marketing",
+      "label": "营销归因",
+      "industry": "互联网",
+      "description": "365 天渠道投放数据，含活动维表、曝光点击、线索订单与投产比。",
+      "tables": [
+        {
+          "file": "marketing_daily.csv",
+          "role": "fact",
+          "rows": 365,
+          "keys": [
+            "campaign_id"
+          ]
+        },
+        {
+          "file": "marketing_campaigns.csv",
+          "role": "dimension",
+          "rows": 12,
+          "key": "campaign_id"
+        }
+      ],
+      "analyses": [
+        "渠道 ROI",
+        "活动转化漏斗",
+        "月度投放趋势",
+        "预算再分配"
+      ]
+    }
+  ]
+}

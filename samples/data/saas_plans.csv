@@ -1,0 +1,6 @@
+﻿plan_id,plan_name,monthly_price,max_seats,tier
+PL01,Starter,99,5,入门
+PL02,Growth,299,20,成长
+PL03,Scale,899,80,规模
+PL04,Enterprise,2499,300,企业
+PL05,Enterprise+,4999,1000,企业

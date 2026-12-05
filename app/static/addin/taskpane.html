@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataForge · Excel 助手</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  :root{--ink:#101827;--muted:#6b7a90;--line:#e4e9f1;--blue:#2563eb;--soft:#f4f7fb;--green:#0f9f6e}
+  *{box-sizing:border-box}body{margin:0;font:12px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff}
+  .head{background:linear-gradient(135deg,#0b1424,#14243d);color:#fff;padding:18px 16px 15px}
+  .head .brand{font-weight:700;letter-spacing:.5px;font-size:15px}.head .sub{color:#9fb4d1;font-size:10px;margin-top:3px}
+  .wrap{padding:12px}.field{margin-bottom:9px}.field label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+  select,button{font:inherit}select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:7px;background:var(--blue);color:#fff;padding:8px 10px;font-size:11px;cursor:pointer;width:100%}
+  .btn.soft{background:#eef4ff;color:#1d4ed8}.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .row{display:flex;gap:6px}.row .btn{width:auto;flex:1}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--soft)}
+  .kpi small{display:block;color:var(--muted);font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi b{display:block;font-size:15px;margin-top:2px;word-break:break-all}.kpi.err b{font-size:10px;color:#b42318}
+  .list{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.item{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .item small{color:var(--muted);font-size:9px}.empty{color:var(--muted);font-size:10px;padding:8px 0}
+  .msg{font-size:10px;color:var(--muted);margin-top:7px;min-height:14px}.msg.ok{color:var(--green)}.msg.bad{color:#b42318}
+  .foot{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;color:var(--muted);font-size:9px}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:1px 6px;color:var(--muted);font-size:9px;margin:2px 3px 0 0}
+</style>
+</head>
+<body>
+  <div class="head"><div class="brand">DataForge</div><div class="sub">Excel 语义层助手 · 本地服务</div></div>
+  <div class="wrap">
+    <div class="field"><label>数据集</label><select id="ds"></select></div>
+    <div class="row">
+      <button class="btn" id="run">计算指标</button>
+      <button class="btn soft" id="refresh">刷新列表</button>
+    </div>
+    <div class="kpis" id="kpis"><div class="empty">选择一个数据集，计算统一口径指标。</div></div>
+    <div class="list" id="scenarios"><div class="empty">场景快照会显示在这里。</div></div>
+    <div class="row" style="margin-top:9px">
+      <button class="btn line" id="insert">插入摘要到工作表</button>
+    </div>
+    <div class="msg" id="msg"></div>
+    <div class="foot">数据只在本机 DataForge 工作区处理。Office Add-in 为本地原型。</div>
+  </div>
+<script>
+const $ = (s) => document.querySelector(s);
+const S = {datasets: [], metrics: [], scenarios: []};
+const fmt = (v, f) => {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return '—';
+  const n = Number(v);
+  if (f === 'currency') return '¥' + n.toLocaleString('zh-CN', {maximumFractionDigits: 2});
+  if (f === 'percent') return (n * 100).toFixed(1) + '%';
+  return n.toLocaleString('zh-CN', {maximumFractionDigits: 2});
+};
+function msg(t, k) { $('#msg').textContent = t || ''; $('#msg').className = 'msg ' + (k || ''); }
+async function json(url, opts) {
+  const r = await fetch(url, opts);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok || data.ok === false) throw new Error(data.error || ('HTTP ' + r.status));
+  return data;
+}
+async function load() {
+  try {
+    const [ds, cat] = await Promise.all([json('/api/datasets'), json('/api/p1/catalog')]);
+    S.datasets = (ds.datasets || []).sort((a, b) => (b.rows || 0) - (a.rows || 0));
+    S.scenarios = cat.scenarios || [];
+    $('#ds').innerHTML = S.datasets.length
+      ? S.datasets.map(d => `<option value="${d.id}">${d.name} · ${d.rows} 行</option>`).join('')
+      : '<option value="">暂无数据集，请先在 DataForge 导入</option>';
+    renderScenarios();
+    if (S.datasets.length) await run();
+  } catch (e) { msg(e.message, 'bad'); }
+}
+function renderScenarios() {
+  $('#scenarios').innerHTML = S.scenarios.length
+    ? S.scenarios.slice(0, 4).map(s => `<div class="item"><div><b>${s.label}</b><br><small>${s.created_at || ''}</small></div><small>${s.locked ? '锁定' : '可编辑'}</small></div>`).join('')
+    : '<div class="empty">还没有场景快照。</div>';
+}
+async function run() {
+  const id = $('#ds').value;
+  if (!id) return;
+  msg('计算中…');
+  try {
+    const data = await json('/api/metrics/evaluate', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({dataset_id: id})});
+    S.metrics = data.metrics || [];
+    const usable = S.metrics.filter(m => !m.error).slice(0, 6);
+    $('#kpis').innerHTML = usable.length
+      ? usable.map(m => `<div class="kpi"><small>${m.name}</small><b>${fmt(m.value, m.format)}</b></div>`).join('')
+      : '<div class="empty">该数据集缺少指标所需字段。</div>';
+    msg(`已载入 ${S.metrics.length} 个指标定义，${usable.length} 个可用于当前数据`, 'ok');
+  } catch (e) { msg(e.message, 'bad'); }
+}
+async function insert() {
+  if (!window.Excel) { msg('请在 Excel 任务窗格中打开；浏览器预览不能写入工作表。', 'bad'); return; }
+  const usable = S.metrics.filter(m => !m.error).slice(0, 6);
+  if (!usable.length) { msg('先计算指标', 'bad'); return; }
+  try {
+    await Excel.run(async (ctx) => {
+      const sheet = ctx.workbook.worksheets.getActiveWorksheet();
+      const start = sheet.getRange('A1');
+      const values = [['DataForge 指标摘要', ''], ['指标', '值'], ...usable.map(m => [m.name, fmt(m.value, m.format)])];
+      const target = start.getResizedRange(values.length - 1, 1);
+      target.values = values;
+      target.format.autofitColumns();
+      sheet.getRange('A1:B1').merge();
+      sheet.getRange('A1').format.font.bold = true;
+      sheet.getRange('A1').format.fill.color = '#101827';
+      sheet.getRange('A1').format.font.color = '#ffffff';
+      await ctx.sync();
+    });
+    msg('已写入当前工作表 A1:B' + (usable.length + 2), 'ok');
+  } catch (e) { msg(e.message, 'bad'); }
+}
+function boot() {
+  $('#run').onclick = run;
+  $('#refresh').onclick = load;
+  $('#insert').onclick = insert;
+  $('#ds').onchange = run;
+  load();
+}
+if (window.Office && Office.onReady) {
+  Office.onReady(() => boot());
+} else {
+  document.addEventListener('DOMContentLoaded', boot);
+}
+</script>
+</body>
+</html>

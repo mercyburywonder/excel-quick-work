@@ -1,0 +1,27 @@
+{
+  "products": [
+    {
+      "name": "产品A",
+      "profit": 40,
+      "labor": 2,
+      "material": 3,
+      "demand": 60
+    },
+    {
+      "name": "产品B",
+      "profit": 30,
+      "labor": 1,
+      "material": 4,
+      "demand": 80
+    },
+    {
+      "name": "产品C",
+      "profit": 55,
+      "labor": 3,
+      "material": 2,
+      "demand": 40
+    }
+  ],
+  "labor_available": 180,
+  "material_available": 240
+}

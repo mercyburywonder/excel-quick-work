@@ -1,0 +1,8 @@
+﻿department_id,department_name,floor,beds,cost_center
+D01,心内科,5,48,CC-301
+D02,呼吸科,6,36,CC-302
+D03,骨科,7,42,CC-303
+D04,神经内科,8,30,CC-304
+D05,儿科,4,40,CC-305
+D06,肿瘤科,9,32,CC-306
+D07,急诊科,1,24,CC-307

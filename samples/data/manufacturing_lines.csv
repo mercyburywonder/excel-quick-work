@@ -1,0 +1,6 @@
+﻿line_id,line_name,plant,capacity_per_hour,commissioned_year
+L01,SMT-1 线,苏州一厂,1200,2018
+L02,SMT-2 线,苏州一厂,1100,2019
+L03,组装-1 线,苏州二厂,800,2020
+L04,组装-2 线,苏州二厂,760,2021
+L05,包装-1 线,昆山厂,1500,2022

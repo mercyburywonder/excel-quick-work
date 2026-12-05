@@ -1,0 +1,12 @@
+{
+  "name": "Sunset 日落橙",
+  "bg": "#ffffff",
+  "panel": "#fff9f4",
+  "text": "#2b160c",
+  "muted": "#8a6a58",
+  "grid": "#f1e3d8",
+  "accent": "#ea580c",
+  "accent2": "#f59e0b",
+  "palette": ["#ea580c", "#f59e0b", "#ef4444", "#ec4899", "#8b5cf6", "#0ea5e9", "#14b8a6", "#84cc16", "#64748b", "#f97316"],
+  "font": "Microsoft YaHei"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Forest 森林绿",
+  "bg": "#ffffff",
+  "panel": "#f6faf7",
+  "text": "#10231a",
+  "muted": "#5b7266",
+  "grid": "#dfeae3",
+  "accent": "#0f766e",
+  "accent2": "#22c55e",
+  "palette": ["#0f766e", "#22c55e", "#84cc16", "#eab308", "#f97316", "#14b8a6", "#3b82f6", "#a855f7", "#ef4444", "#64748b"],
+  "font": "Microsoft YaHei"
+}

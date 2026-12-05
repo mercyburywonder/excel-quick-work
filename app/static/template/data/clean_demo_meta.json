@@ -1,0 +1,61 @@
+{
+  "before": 317,
+  "after": 314,
+  "missing": 115,
+  "duplicates": 3,
+  "log": [
+    {
+      "step": "去除空格",
+      "detail": "清理 88 个首尾空白字符",
+      "rows_before": 317,
+      "rows_after": 317,
+      "cols_before": 15,
+      "cols_after": 15
+    },
+    {
+      "step": "类型转换",
+      "detail": "order_date → datetime",
+      "rows_before": 317,
+      "rows_after": 317,
+      "cols_before": 15,
+      "cols_after": 15
+    },
+    {
+      "step": "类型转换",
+      "detail": "unit_price → numeric",
+      "rows_before": 317,
+      "rows_after": 317,
+      "cols_before": 15,
+      "cols_after": 15
+    },
+    {
+      "step": "去重",
+      "detail": "删除 3 行重复记录",
+      "rows_before": 317,
+      "rows_after": 314,
+      "cols_before": 15,
+      "cols_after": 15
+    }
+  ],
+  "stats": {
+    "missing_filled": 0,
+    "outliers": 0,
+    "rows_removed": 3,
+    "rows_before": 317,
+    "rows_after": 314,
+    "cols_before": 15,
+    "cols_after": 15
+  },
+  "config": {
+    "normalize_headers": true,
+    "trim_text": true,
+    "empty_to_nan": true,
+    "drop_empty_rows": true,
+    "drop_empty_cols": true,
+    "drop_duplicates": true,
+    "type_convert": {
+      "order_date": "datetime",
+      "unit_price": "numeric"
+    }
+  }
+}

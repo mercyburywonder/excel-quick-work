@@ -1,0 +1,43 @@
+# Runtime data / generated outputs
+workspace/*
+!workspace/.gitkeep
+output/
+app/static/generated/
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.exe
+*.msi
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets / certificates / local settings
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.pfx
+*.log
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (if front-end tooling is added later)
+node_modules/
+npm-debug.log*

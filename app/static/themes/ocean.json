@@ -1,0 +1,12 @@
+{
+  "name": "Ocean 深海蓝",
+  "bg": "#ffffff",
+  "panel": "#f8fafc",
+  "text": "#0f172a",
+  "muted": "#64748b",
+  "grid": "#e2e8f0",
+  "accent": "#2563eb",
+  "accent2": "#0ea5e9",
+  "palette": ["#2563eb", "#0ea5e9", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#ec4899", "#84cc16", "#f97316", "#06b6d4"],
+  "font": "Microsoft YaHei"
+}

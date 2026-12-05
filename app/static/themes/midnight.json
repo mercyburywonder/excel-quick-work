@@ -1,0 +1,12 @@
+{
+  "name": "Midnight 午夜紫",
+  "bg": "#111827",
+  "panel": "#1f2937",
+  "text": "#f8fafc",
+  "muted": "#94a3b8",
+  "grid": "#334155",
+  "accent": "#8b5cf6",
+  "accent2": "#22d3ee",
+  "palette": ["#8b5cf6", "#22d3ee", "#34d399", "#fbbf24", "#f472b6", "#60a5fa", "#f87171", "#a3e635", "#fb923c", "#e879f9"],
+  "font": "Microsoft YaHei"
+}
