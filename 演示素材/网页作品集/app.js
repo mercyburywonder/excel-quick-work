@@ -57,6 +57,20 @@
       });
     });
 
+    document.querySelectorAll(".case-visual img, .hero-visual > img").forEach((img) => {
+      const activate = () => open(img.dataset.full || img.currentSrc || img.src, img.alt);
+      img.setAttribute("role", "button");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("aria-label", (img.alt || "项目截图") + "，点击放大");
+      img.addEventListener("click", activate);
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate();
+        }
+      });
+    });
+
     box.addEventListener("click", (event) => {
       if (event.target === box) close();
     });
