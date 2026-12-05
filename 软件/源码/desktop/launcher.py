@@ -42,6 +42,15 @@ def prepare_environment() -> tuple[Path, Path]:
     return root, workspace
 
 
+def emit(text: str) -> None:
+    """Print only when a console exists; windowed PyInstaller sets stdout to None."""
+    try:
+        if sys.stdout:
+            print(text, flush=True)
+    except (OSError, ValueError):
+        pass
+
+
 def setup_logging(workspace: Path) -> Path:
     log_path = workspace / "desktop.log"
     logging.basicConfig(
@@ -256,12 +265,12 @@ def main() -> int:
                 logging.exception("add-in HTTPS server not started")
 
         if args.smoke:
-            print(url, flush=True)
+            emit(url)
             logging.info("smoke ok")
             return 0
 
         if args.serve:
-            print(url, flush=True)
+            emit(url)
             logging.info("serve mode")
             while True:
                 time.sleep(1)
