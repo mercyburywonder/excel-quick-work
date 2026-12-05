@@ -23,8 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Stage portfolio
+        run: |
+          mkdir -p _site
+          cp -R "演示素材/网页作品集/." _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: portfolio
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

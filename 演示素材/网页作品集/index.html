@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DataForge｜Excel 数据分析工作台 · 项目作品集</title>
+  <meta name="description" content="DataForge 是一个本地运行的 Excel 数据分析工作台：脏数据清洗、透视、统计分析、优化、多表模型、语义层与 Excel 报表。">
+  <meta property="og:title" content="DataForge｜Excel 数据分析工作台">
+  <meta property="og:description" content="把脏表，变成能讲故事的模型。11 个工作模块、32 项自动化测试、6 个行业多表包。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/01-import.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到首页">
+      <span class="brand-mark">DF</span>
+      <span class="brand-text">DataForge<small>Excel 数据分析工作台</small></span>
+    </a>
+    <nav class="site-nav" aria-label="页面导航">
+      <a href="#cases">案例</a>
+      <a href="#features">功能</a>
+      <a href="#gallery">截图</a>
+      <a href="#architecture">架构</a>
+      <a href="#skills">能力</a>
+      <a href="#download">下载</a>
+    </nav>
+    <a class="header-github" data-config="github" href="#" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> 个人项目 · Excel 辅助软件</p>
+          <h1>把脏表，<br><em>变成能讲故事的模型。</em></h1>
+          <p class="hero-lead">
+            DataForge 是一套本地运行的数据分析工作台：
+            Excel 原生模板负责透视与交付，Web/桌面端负责清洗、统计、优化和多表建模。
+            数据不离开电脑。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#cases">查看三个案例</a>
+            <a class="btn soft" href="downloads/DataForge-template-1.2.1.xlsm" download>下载 Excel 模板</a>
+          </div>
+          <ul class="hero-proof" aria-label="项目关键数字">
+            <li><b>11</b><span>工作模块</span></li>
+            <li><b>32</b><span>自动化测试</span></li>
+            <li><b>21</b><span>统计方法</span></li>
+            <li><b>6</b><span>多表样例包</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="window-bar">
+            <span></span><span></span><span></span>
+            <small>本地工作台 · 127.0.0.1</small>
+          </div>
+          <img src="images/01-import.png" alt="DataForge 数据导入页，包含拖拽上传、11 个行业样例和 11 个工作模块导航" width="1570" height="905">
+          <div class="float-card">
+            <span class="float-kicker">QUALITY GATE</span>
+            <strong>32 / 32</strong>
+            <span>回归测试通过</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="项目验证">
+      <div><b>11</b><span>页面无 JS 错误</span></div>
+      <div><b>6</b><span>行业多表包全部通过</span></div>
+      <div><b>390px</b><span>移动端无横向溢出</span></div>
+      <div><b>100%</b><span>数据在本机处理</span></div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="section-head">
+        <p class="kicker">CASE STUDIES / 示例项目</p>
+        <h2>不是界面截图，是三个能复现的分析场景。</h2>
+        <p class="section-lead">每个案例都从多表 CSV 开始，经过关系推断、分析、图表与报告。数字来自仓库内的合成样例，可重新生成。</p>
+      </div>
+
+      <article class="case">
+        <div class="case-copy">
+          <div class="case-tag">零售 · 多表模型</div>
+          <h3>3 张表、720 单：把门店和商品接进订单</h3>
+          <p>订单、门店、商品三张 CSV 拖入后自动识别 2 条关系，生成 720 × 24 的分析宽表。再用区域 × 渠道透视，定位销售结构和区域差距。</p>
+          <div class="kpi-row">
+            <div><b>¥236,257</b><span>销售额</span></div>
+            <div><b>43.5%</b><span>综合毛利率</span></div>
+            <div><b>720</b><span>订单</span></div>
+            <div><b>8</b><span>门店</span></div>
+          </div>
+          <ul class="insight-list">
+            <li>华南区域销售额 <b>¥68,714</b>，排名第一；西南 <b>¥42,883</b>，排名末位。</li>
+            <li>门店渠道贡献 <b>62.0%</b>，电商 <b>35.8%</b>，社群仅 <b>2.2%</b>。</li>
+            <li>数码配件品类贡献 <b>41.7%</b>，是最大的品类。</li>
+          </ul>
+          <div class="workflow" aria-label="处理链路">
+            <span>3 CSV</span><i>→</i><span>2 关系</span><i>→</i><span>720 × 24</span><i>→</i><span>区域 × 渠道</span>
+          </div>
+        </div>
+        <figure class="case-visual">
+          <img src="images/02-model-retail.png" alt="零售三表模型页，显示订单、商品、门店三张表与两条关系" width="1570" height="905">
+          <figcaption>多表模型：自动推断关系，并生成连接结果与 SQLite 查询入口。</figcaption>
+        </figure>
+      </article>
+
+      <article class="case reverse">
+        <div class="case-copy">
+          <div class="case-tag">医疗 · 统计与质量</div>
+          <h3>640 次就诊：先看分布，再谈运营问题</h3>
+          <p>把就诊记录和科室维表连接后，用描述统计、相关与回归检查年龄、住院日、费用和再入院指标；异常值和缺失值先由质量规则拦截。</p>
+          <div class="kpi-row">
+            <div><b>640</b><span>就诊记录</span></div>
+            <div><b>6.17 天</b><span>平均住院日</span></div>
+            <div><b>14.1%</b><span>30 日再入院</span></div>
+            <div><b>4.2%</b><span>死亡率</span></div>
+          </div>
+          <ul class="insight-list">
+            <li>肿瘤科平均费用 <b>¥46,778</b>，显著高于其他科室，需要单独看病例结构。</li>
+            <li>平均年龄 <b>51.4</b> 岁，满意度 <b>4.11 / 5</b>，可作为后续分科室对比的基线。</li>
+            <li>这里展示的是运营质量概览，不构成临床结论。</li>
+          </ul>
+          <div class="workflow" aria-label="处理链路">
+            <span>2 CSV</span><i>→</i><span>科室维表</span><i>→</i><span>描述统计</span><i>→</i><span>质量规则</span>
+          </div>
+        </div>
+        <figure class="case-visual">
+          <img src="images/06-stats-healthcare.png" alt="医疗数据描述统计结果，包含年龄、住院日、总费用的统计表与年龄分布图" width="1570" height="905">
+          <figcaption>统计工具库：21 种方法，结果、解释和图表一起输出。</figcaption>
+        </figure>
+      </article>
+
+      <article class="case">
+        <div class="case-copy">
+          <div class="case-tag">SaaS · 订阅结构</div>
+          <h3>916 条订阅：套餐 × 渠道的收入结构</h3>
+          <p>把订阅明细和套餐维表连接，按套餐和获客渠道拆 MRR，观察收入集中度和流失压力，再决定是优化套餐还是渠道。</p>
+          <div class="kpi-row">
+            <div><b>916</b><span>订阅记录</span></div>
+            <div><b>70</b><span>当前账户</span></div>
+            <div><b>¥17.04M</b><span>当前 MRR</span></div>
+            <div><b>4.3%</b><span>当月流失</span></div>
+          </div>
+          <ul class="insight-list">
+            <li>Enterprise+ 在 12 个月累计 MRR 中占 <b>75.9%</b>，收入集中度高。</li>
+            <li>线上渠道贡献 <b>60.6%</b> 的累计 MRR，但套餐结构与续费质量仍需拆分。</li>
+            <li>当前账户 CSAT <b>4.02 / 5</b>，支持工单均值 <b>2.55</b>。</li>
+          </ul>
+          <div class="workflow" aria-label="处理链路">
+            <span>2 CSV</span><i>→</i><span>套餐维表</span><i>→</i><span>套餐 × 渠道</span><i>→</i><span>MRR 结构</span>
+          </div>
+        </div>
+        <figure class="case-visual">
+          <img src="images/10-pivot-saas.png" alt="SaaS 订阅透视表，按套餐和渠道汇总 MRR" width="1570" height="905">
+          <figcaption>透视表：按套餐 × 渠道看 12 个月累计 MRR，避免只看一个总数。</figcaption>
+        </figure>
+      </article>
+
+      <div class="mini-cases">
+        <article>
+          <span class="mini-kicker">制造</span>
+          <h3>560 批、92.9 万件</h3>
+          <p>产线、操作员、批次三表连接；缺陷率 <b>18,294 ppm</b>，停机 <b>9,591 分钟</b>。</p>
+        </article>
+        <article>
+          <span class="mini-kicker">财务</span>
+          <h3>900 笔、9 个部门</h3>
+          <p>实际支出 <b>¥116.55M</b>，预算 <b>¥120.09M</b>，整体差异 <b>-2.95%</b>。</p>
+        </article>
+        <article>
+          <span class="mini-kicker">营销</span>
+          <h3>365 天、6 个渠道</h3>
+          <p>花费 <b>¥513K</b>，收入 <b>¥2.47M</b>，ROAS <b>4.81</b>，订单 <b>10,034</b>。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="features">
+      <div class="section-head">
+        <p class="kicker">PRODUCT MAP / 功能地图</p>
+        <h2>从数据进入到交付，一条本地流水线。</h2>
+        <p class="section-lead">不是把工具名堆在一起，而是把清洗、分析、建模、报告做成可连续操作的工作台。</p>
+      </div>
+      <div class="feature-grid">
+        <article><span class="feature-num">01</span><h3>数据接入</h3><p>CSV / Excel / SQLite / HTTP API；整文件夹递归导入，自动识别表格与文档。</p></article>
+        <article><span class="feature-num">02</span><h3>P0 数据底座</h3><p>连接器、字段契约、质量规则、定时任务与运行日志，先把“数据可信”做出来。</p></article>
+        <article><span class="feature-num">03</span><h3>P1 语义层</h3><p>16 个指标定义、6 个公式模板、场景快照、本地角色、审计和字段级脱敏。</p></article>
+        <article><span class="feature-num">04</span><h3>清洗与预处理</h3><p>表头、空格、空值、类型、重复、异常值；每一步都有日志、前后行数和可回退配置。</p></article>
+        <article><span class="feature-num">05</span><h3>数据透视</h3><p>行 / 列 / 值三层组合，日期粒度、合计、排序与图；支持 Excel 模型透视。</p></article>
+        <article><span class="feature-num">06</span><h3>多表模型</h3><p>自动推断同名列关系，生成连接宽表与 SQLite；对应 Excel 数据模型 / Power Pivot。</p></article>
+        <article><span class="feature-num">07</span><h3>统计分析</h3><p>21 种方法：描述、正态/方差、t/ANOVA、非参数、卡方、相关、回归、PCA、聚类、时间序列、生存、A/B。</p></article>
+        <article><span class="feature-num">08</span><h3>优化模拟</h3><p>7 类模型：生产 LP、运输 LP、排班 MILP、背包、投资组合、定价、蒙特卡洛。</p></article>
+        <article><span class="feature-num">09</span><h3>文档理解</h3><p>PDF / Word / PPT / Markdown 提取，本地检索问答；AI 是可选接口，不是硬依赖。</p></article>
+        <article><span class="feature-num">10</span><h3>可视化与报告</h3><p>10 类图表、主题切换、Excel 多 Sheet 报告；封面 KPI 可由行业模板覆盖。</p></article>
+        <article><span class="feature-num">11</span><h3>Excel 模板 / Add-in</h3><p>原生 Power Query、数据模型、OLAP 透视、Slicer、VBA 刷新；Office.js 任务窗格把指标带进 Excel。</p></article>
+        <article class="feature-highlight"><span class="feature-num">12</span><h3>桌面与交付</h3><p>PyWebView 原生窗口、单实例、Excel 模板一键打开；PyInstaller + Inno Setup 打包。</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-head">
+        <p class="kicker">SCREENS / 功能截图</p>
+        <h2>每一张都来自可运行版本。</h2>
+        <p class="section-lead">点击图片放大。截图数据全部为合成样例，不含真实患者、客户或财务数据。</p>
+      </div>
+      <div class="gallery">
+        <button class="shot" type="button" data-full="images/01-import.png"><img src="images/01-import.png" alt="数据导入页"><span>导入：文件 / 文件夹 / 11 个行业样例</span></button>
+        <button class="shot" type="button" data-full="images/08-clean.png"><img src="images/08-clean.png" alt="清洗页"><span>清洗：317 → 314 行，步骤可审计</span></button>
+        <button class="shot" type="button" data-full="images/03-pivot-retail.png"><img src="images/03-pivot-retail.png" alt="零售透视页"><span>透视：区域 × 渠道，KPI 合计正确</span></button>
+        <button class="shot" type="button" data-full="images/09-p0-connections.png"><img src="images/09-p0-connections.png" alt="P0 数据底座"><span>P0：连接器、契约、质量、任务</span></button>
+        <button class="shot" type="button" data-full="images/04-p1-metrics.png"><img src="images/04-p1-metrics.png" alt="P1 语义层"><span>P1：指标字典与同口径评测</span></button>
+        <button class="shot" type="button" data-full="images/07-doc-understanding.png"><img src="images/07-doc-understanding.png" alt="文档理解页"><span>文档：PDF / Word / Markdown 阅读与提问</span></button>
+        <button class="shot" type="button" data-full="images/05-export.png"><img src="images/05-export.png" alt="导出报告页"><span>导出：多 Sheet Excel 报告与下载</span></button>
+        <button class="shot" type="button" data-full="images/11-addin.png"><img src="images/11-addin.png" alt="Excel 任务窗格"><span>Add-in：在 Excel 侧边栏计算指标</span></button>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="architecture">
+      <div class="section-head">
+        <p class="kicker">ARCHITECTURE / 结构</p>
+        <h2>Excel 在业务侧，计算在本机。</h2>
+        <p class="section-lead">Excel 仍是最终分析界面；Web 工作台负责把数据准备好，Python 引擎负责计算，桌面包负责交付。</p>
+      </div>
+      <div class="arch">
+        <div class="arch-layer">
+          <span class="arch-label">交互层</span>
+          <div class="arch-boxes">
+            <div class="arch-box"><b>Excel 原生模板</b><small>PQ · 数据模型 · OLAP 透视 · VBA · Solver</small></div>
+            <div class="arch-box"><b>Web / 桌面工作台</b><small>Flask · 原生 JS · 11 个页面 · 主题</small></div>
+            <div class="arch-box"><b>Office Add-in</b><small>任务窗格 · Office.js · 本地 5443</small></div>
+          </div>
+        </div>
+        <div class="arch-link">HTTPS / 本地 API</div>
+        <div class="arch-layer">
+          <span class="arch-label">服务层</span>
+          <div class="arch-boxes">
+            <div class="arch-box wide"><b>本地 Flask 服务</b><small>导入 · 清洗 · 透视 · 统计 · 优化 · 模型 · 文档 · 报告 · 桌面 API</small></div>
+          </div>
+        </div>
+        <div class="arch-link">Python 调用</div>
+        <div class="arch-layer">
+          <span class="arch-label">分析引擎</span>
+          <div class="arch-boxes">
+            <div class="arch-box"><b>pandas / NumPy</b><small>表格、清洗、连接</small></div>
+            <div class="arch-box"><b>SciPy / scikit-learn</b><small>统计、优化、聚类</small></div>
+            <div class="arch-box"><b>Matplotlib</b><small>图表与报告图片</small></div>
+            <div class="arch-box"><b>P0 / P1</b><small>连接器、质量、指标、治理</small></div>
+          </div>
+        </div>
+        <div class="arch-foot">本地文件系统 · <code>数据/运行数据/</code> 数据集 / 场景 / 审计 / 证书 · 不依赖云端</div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-head">
+        <p class="kicker">WHAT I BUILT / 能力证据</p>
+        <h2>从需求拆解到安装包，不只写分析代码。</h2>
+      </div>
+      <div class="skill-grid">
+        <article><h3>数据工程</h3><p>多格式接入、字段契约、关系推断、质量规则、任务调度；把“脏数据”变成可复用数据集。</p><small>Python · pandas · SQLite · Flask</small></article>
+        <article><h3>分析方法</h3><p>21 种统计方法、7 类优化模型、A/B 与生存分析；结果统一带解释、表格和图表。</p><small>SciPy · scikit-learn · NumPy</small></article>
+        <article><h3>Excel 生态</h3><p>Power Query、数据模型、DAX 度量、OLAP 透视、切片器、VBA、Solver 与 Office.js 任务窗格。</p><small>Excel 365 · VBA · Office.js</small></article>
+        <article><h3>产品与交互</h3><p>11 个页面的信息架构、空态、错误提示、主题变量、移动端底部导航和桌面窗口。</p><small>原生 JS · CSS · PyWebView</small></article>
+        <article><h3>测试与交付</h3><p>32 项自动化测试、11 页 CDP 巡检、打包后 smoke test、安装包/便携包/校验文件。</p><small>unittest · CDP · PyInstaller · Inno Setup</small></article>
+        <article><h3>文档与复用</h3><p>约 600 行 Skills 指南、两个可复用 Skill、11 个样例和 6 个多表包。</p><small>Markdown · 合成数据 · Skill</small></article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="download">
+      <div class="section-head">
+        <p class="kicker">TRY IT / 下载与运行</p>
+        <h2>先打开模板，或者直接跑源码。</h2>
+        <p class="section-lead">安装包较大，建议通过 GitHub Releases 获取；网页作品集只放轻量模板和源码。</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card">
+          <span class="download-kicker">LIGHT / 无需安装</span>
+          <h3>Excel 模板</h3>
+          <p>约 550 KB，含原生透视、数据模型、图表和 VBA 刷新按钮。移动工作簿后点“设置数据路径”。</p>
+          <a class="btn primary" href="downloads/DataForge-template-1.2.1.xlsm" download>下载 .xlsm</a>
+        </article>
+        <article class="download-card">
+          <span class="download-kicker">SOURCE / 可复现</span>
+          <h3>源码包</h3>
+          <p>不含安装包与运行数据；包含 11 个样例、6 个多表包、32 项测试和 Skills 指南。</p>
+          <a class="btn soft" href="downloads/DataForge-source-1.2.1.zip" download>下载源码 zip</a>
+        </article>
+        <article class="download-card">
+          <span class="download-kicker">WINDOWS / 桌面版</span>
+          <h3>安装包 / 便携包</h3>
+          <p>约 105 MB / 147 MB，需 Windows 10/11 与 WebView2。通过 GitHub Releases 发布。</p>
+          <a class="btn soft" data-config="releases" href="#download" target="_blank" rel="noreferrer">查看 Releases</a>
+        </article>
+      </div>
+
+      <div class="resume-box">
+        <div>
+          <p class="kicker">RESUME SNIPPET / 简历条目</p>
+          <h3>可以直接放进简历的项目描述</h3>
+          <pre id="resumeText">DataForge｜Excel 数据分析工作台（个人项目）
+· 设计“Excel 原生模板 + 本地 Web 工作台 + Python 引擎”三层架构，覆盖清洗、透视、21 种统计方法、7 类优化、多表建模与行业报表。
+· 完成 P0 数据底座与 P1 语义层：连接器、字段契约、质量规则、定时任务、指标字典、场景版本、权限审计与脱敏。
+· 提供 Windows 桌面版、Excel 任务窗格 Add-in、11 个行业样例/6 个多表包；32 项自动化测试全部通过。</pre>
+        </div>
+        <button class="btn primary" id="copyResume" type="button">复制项目条目</button>
+      </div>
+    </section>
+
+    <section class="section limits" id="limits">
+      <div class="section-head">
+        <p class="kicker">BOUNDARIES / 边界</p>
+        <h2>写清楚边界，比夸大能力更专业。</h2>
+      </div>
+      <div class="limit-grid">
+        <p><b>Excel 365 / Windows</b><br>只保证 Microsoft 365；WPS 和旧版 Excel 不保证模型透视与 VBA。</p>
+        <p><b>Add-in 证书</b><br>首次本地 HTTPS 需要信任自签证书；未确认时任务窗格会报证书错误。</p>
+        <p><b>权限是单机角色</b><br>owner / analyst / viewer 是本地角色，不是多用户服务端权限。</p>
+        <p><b>文档不含 OCR</b><br>PDF 仅提取可复制文本；扫描件需要 OCR，当前未内置。</p>
+        <p><b>AI 可选</b><br>无 API Key 时使用本地检索摘要；配置 OpenAI 兼容接口后才生成式回答。</p>
+        <p><b>模板路径</b><br>Power Query 使用绝对路径；移动工作簿后点“设置数据路径”或重建。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <b>DataForge 1.2.1</b>
+      <span class="author" data-config="name"></span>
+      <span>个人项目 · 数据只在本机处理</span>
+    </div>
+    <div class="footer-links">
+      <a href="downloads/DataForge-template-1.2.1.xlsm" download>Excel 模板</a>
+      <a href="downloads/DataForge-source-1.2.1.zip" download>源码</a>
+      <a data-config="github" href="#" target="_blank" rel="noreferrer">GitHub</a>
+      <a data-config="email" href="#">联系</a>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <img id="lightboxImage" alt="">
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

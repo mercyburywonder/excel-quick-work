@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataForge · Excel 数据工作台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="m19 5-7 7M5 14l5 5M4 20l4-4M14 4l6 6-8 8H6v-6z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 4H6l6 8-6 8h12"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 20h16"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m4 12 16-8-6 16-2.5-6.5zM11.5 13.5 20 4"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+      <div>
+        <strong>DataForge</strong>
+        <small>Excel 数据工作台</small>
+      </div>
+    </div>
+
+    <div class="ws-pill"><i class="pulse"></i> 本地工作区 · 数据不出机</div>
+
+    <nav class="nav">
+      <div class="nav-label">数据流水线</div>
+      <button class="nav-item active" data-page="import"><svg><use href="#i-upload"/></svg><span>数据导入</span><em>01</em></button>
+      <button class="nav-item" data-page="p0"><svg><use href="#i-db"/></svg><span>数据底座</span><em>02</em></button>
+      <button class="nav-item" data-page="p1"><svg><use href="#i-sigma"/></svg><span>语义层</span><em>03</em></button>
+      <button class="nav-item" data-page="clean"><svg><use href="#i-broom"/></svg><span>清洗处理</span><em>04</em></button>
+      <button class="nav-item" data-page="pivot"><svg><use href="#i-grid"/></svg><span>数据透视</span><em>05</em></button>
+      <div class="nav-label">分析与模型</div>
+      <button class="nav-item" data-page="model"><svg><use href="#i-db"/></svg><span>多表模型</span><em>06</em></button>
+      <button class="nav-item" data-page="stats"><svg><use href="#i-sigma"/></svg><span>统计分析</span><em>07</em></button>
+      <button class="nav-item" data-page="optimize"><svg><use href="#i-target"/></svg><span>优化模拟</span><em>08</em></button>
+      <button class="nav-item" data-page="chart"><svg><use href="#i-chart"/></svg><span>可视化</span><em>09</em></button>
+      <button class="nav-item" data-page="docs"><svg><use href="#i-file"/></svg><span>文档理解</span><em>10</em></button>
+      <div class="nav-label">交付</div>
+      <button class="nav-item" data-page="export"><svg><use href="#i-download"/></svg><span>导出报告</span><em>11</em></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="dataset-mini" id="datasetMini">
+        <div class="mini-label">当前数据集</div>
+        <div class="mini-name" id="miniName">尚未导入</div>
+        <div class="mini-meta" id="miniMeta">CSV / XLSX · 最大 120MB</div>
+      </div>
+      <div class="foot-actions">
+        <a href="/api/health" target="_blank" class="foot-link">引擎状态</a>
+        <button class="foot-link" id="helpBtn">使用说明</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="page-head">
+        <div class="eyebrow" id="pageEyebrow">WORKSPACE / 01</div>
+        <h1 id="pageTitle">数据导入</h1>
+        <p id="pageSub">从 CSV / Excel 开始，自动体检并建立可复用的数据流水线。</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost hidden" id="excelBtn" title="打开配套 Excel 工作簿">
+          <svg><use href="#i-file"/></svg><span>Excel 模板</span>
+        </button>
+        <button class="btn ghost path-btn" id="pathBtn" title="设置工作路径并扫描文件夹">
+          <svg><use href="#i-folder"/></svg><span id="pathLabel">工作路径</span>
+        </button>
+        <div class="theme-switch" id="themeSwitch" title="切换主题">
+          {% for t in themes %}
+          <button class="theme-dot" data-theme="{{ t.file }}" style="--c: {{ t.accent }}" title="{{ t.name }}"></button>
+          {% endfor %}
+        </div>
+        <button class="btn ghost" id="resetBtn"><svg><use href="#i-refresh"/></svg> 清空</button>
+        <button class="btn primary" id="quickExport"><svg><use href="#i-download"/></svg> 导出报告</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 01 IMPORT -->
+      <section class="page active" id="page-import">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="pill"><svg><use href="#i-spark"/></svg> Excel 365 · 原生透视 / Power Query / 数据模型</div>
+            <h2>把脏表，变成<br><span>能讲故事的模型。</span></h2>
+            <p>导入 → 体检 → 清洗 → 透视 → 建模 → 统计 / 优化 → 图表 → 报告。十一个工作模块共用同一份数据，所有计算在本机完成。</p>
+            <div class="hero-badges">
+              <span>商业</span><span>医药</span><span>互联网</span><span>零售</span><span>制造</span><span>财务</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hv-card hv-a"><b>100%</b><small>本地计算</small></div>
+            <div class="hv-card hv-b"><b>11</b><small>工作模块</small></div>
+            <div class="hv-card hv-c"><b>21</b><small>统计方法</small></div>
+            <div class="hv-ring"></div>
+          </div>
+        </div>
+
+        <div class="grid-2 import-grid">
+          <div class="card upload-card">
+            <div class="card-head">
+              <div><span class="step-tag">STEP 01</span><h3>导入数据</h3></div>
+              <span class="hint">CSV · XLSX · XLSM</span>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <div class="drop-icon"><svg><use href="#i-upload"/></svg></div>
+              <strong>拖拽文件 / 整个文件夹到这里</strong>
+              <span>支持 CSV、Excel、PDF、Word、PPT、Markdown；文件夹会递归识别</span>
+              <div class="drop-actions">
+                <button class="btn primary sm" id="uploadBtn">选择文件</button>
+                <button class="btn soft sm" id="folderBtn"><svg><use href="#i-folder"/></svg> 选择文件夹</button>
+              </div>
+              <input type="file" id="fileInput" accept=".csv,.txt,.xlsx,.xlsm,.xls,.pdf,.docx,.pptx,.md" hidden>
+              <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+            </div>
+            <div class="upload-note"><span class="dot green"></span> 文件只保存在本机 workspace，刷新页面不会上传到云端。</div>
+            <div class="folder-result hidden" id="folderResult"></div>
+          </div>
+
+          <div class="card sample-card">
+            <div class="card-head">
+              <div><span class="step-tag">TRY IT</span><h3>行业样例</h3></div>
+              <span class="hint">固定随机种子生成</span>
+            </div>
+            <div class="sample-grid">
+              {% for s in samples %}
+              <button class="sample-item" data-file="{{ s.file }}"{% if s.pack %} data-pack="{{ s.pack }}"{% endif %} data-label="{{ s.label }}">
+                <span class="sample-icon">{{ s.icon }}</span>
+                <span class="sample-copy"><b>{{ s.label }}</b><small>{{ s.desc }}</small></span>
+                <svg class="sample-arrow"><use href="#i-arrow"/></svg>
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div id="importSummary" class="hidden">
+          <div class="section-head">
+            <div><span class="step-tag">PROFILE</span><h3>数据体检</h3><p>先看质量，再决定怎么洗。</p></div>
+            <button class="btn soft" data-goto="clean">去清洗 <svg><use href="#i-arrow"/></svg></button>
+          </div>
+          <div class="profile-grid">
+            <div class="card quality-card">
+              <div class="ring" id="qualityRing"><div><b id="qualityScore">—</b><small>质量分</small></div></div>
+              <div class="quality-copy"><h3 id="qualityGrade">—</h3><p id="qualityHint">—</p></div>
+            </div>
+            <div class="card"><div class="kpi-label">数据规模</div><div class="kpi-value" id="kpiRows">—</div><div class="kpi-sub" id="kpiCols">—</div></div>
+            <div class="card"><div class="kpi-label">缺失单元格</div><div class="kpi-value" id="kpiMissing">—</div><div class="kpi-sub" id="kpiMissingPct">—</div></div>
+            <div class="card"><div class="kpi-label">重复行</div><div class="kpi-value" id="kpiDup">—</div><div class="kpi-sub" id="kpiDupPct">—</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>发现的问题</h3><span class="hint" id="issueCount">0 项</span></div>
+              <div class="issue-list" id="issueList"></div>
+              <div class="suggest-list" id="suggestList"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>字段画像</h3><span class="hint">点击列名可复制</span></div>
+              <div class="table-wrap compact" id="columnTable"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>数据预览</h3><span class="hint" id="previewHint">前 80 行</span></div>
+            <div class="table-wrap tall" id="previewTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 P0 FOUNDATION -->
+      <section class="page" id="page-p0">
+        <div class="section-head">
+          <div>
+            <span class="step-tag">FOUNDATION / P0</span>
+            <h3>数据底座</h3>
+            <p>连接数据源、统一字段口径、运行质量规则、定时产出数据集。企业级数据流水线的四块地基。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn soft" id="p0Reload"><svg><use href="#i-refresh"/></svg> 刷新</button>
+          </div>
+        </div>
+
+        <div class="p0-summary" id="p0Summary">
+          <div class="p0-sum-item"><b id="p0CountConn">0</b><small>数据连接</small></div>
+          <div class="p0-sum-item"><b id="p0CountMap">0</b><small>字段契约</small></div>
+          <div class="p0-sum-item"><b id="p0CountQuality">0</b><small>质量规则集</small></div>
+          <div class="p0-sum-item"><b id="p0CountJobs">0</b><small>定时任务</small></div>
+        </div>
+
+        <div class="p0-tabs" id="p0Tabs">
+          <button class="p0-tab active" data-p0tab="connections">连接器</button>
+          <button class="p0-tab" data-p0tab="mapping">字段契约</button>
+          <button class="p0-tab" data-p0tab="quality">质量规则</button>
+          <button class="p0-tab" data-p0tab="jobs">定时任务</button>
+          <button class="p0-tab" data-p0tab="reports">报表模板</button>
+        </div>
+
+        <div class="p0-panel active" data-p0panel="connections">
+          <div class="grid-2 p0-conn-grid">
+            <div class="card">
+              <div class="card-head"><h3>已保存连接</h3><span class="hint" id="p0ConnCount">0 个</span></div>
+              <div class="p0-list" id="p0ConnList"><div class="empty">还没有连接。右侧保存一个 CSV、SQLite 或 API 连接。</div></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>新建连接</h3><span class="hint">配置保存在本机</span></div>
+              <div class="p0-form-grid">
+                <div class="field"><label>连接名称</label><input id="p0ConnName" placeholder="例如：销售数据库"></div>
+                <div class="field"><label>类型</label><select id="p0ConnType"></select></div>
+              </div>
+              <div id="p0ConnFields" class="p0-fields"></div>
+              <div class="row-actions p0-actions">
+                <button class="btn soft sm" id="p0ConnTest">测试连接</button>
+                <button class="btn primary sm" id="p0ConnSave">保存连接</button>
+                <button class="btn soft sm" id="p0ConnRun">读取为数据集</button>
+              </div>
+              <div id="p0ConnResult" class="p0-result"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p0panel="mapping">
+          <div class="card">
+            <div class="card-head"><h3>字段契约</h3><span class="hint">把源字段统一成标准字段，保存后可复用</span></div>
+            <div class="p0-toolbar">
+              <div class="field"><label>当前数据集</label><select id="p0MapDataset"></select></div>
+              <div class="field"><label>行业模板</label><select id="p0MapTemplate"></select></div>
+              <button class="btn soft sm" id="p0MapMatch">套用模板</button>
+              <button class="btn soft sm" id="p0MapInfer">自动推断</button>
+              <div class="field"><label>已保存契约</label><select id="p0MapProfile"></select></div>
+              <button class="btn soft sm" id="p0MapLoad">载入契约</button>
+            </div>
+            <div class="table-wrap p0-rules-wrap" id="p0MapRules"><div class="empty">先导入数据集，再套用模板或自动推断字段。</div></div>
+            <div class="row-actions p0-actions">
+              <button class="btn soft sm" id="p0MapAdd">+ 添加字段</button>
+              <button class="btn soft sm" id="p0MapPreview">预览映射</button>
+              <button class="btn primary sm" id="p0MapApply">应用并成为数据集</button>
+              <button class="btn ghost sm" id="p0MapSave">保存契约</button>
+            </div>
+            <div id="p0MapLog" class="p0-result"></div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p0panel="quality">
+          <div class="card">
+            <div class="card-head"><h3>质量规则</h3><span class="hint">阻断 / 警告 / 提示三级</span></div>
+            <div class="p0-toolbar">
+              <div class="field"><label>当前数据集</label><select id="p0QDataset"></select></div>
+              <div class="field"><label>行业质量包</label><select id="p0QTemplate"></select></div>
+              <button class="btn soft sm" id="p0QLoad">载入质量包</button>
+              <button class="btn soft sm" id="p0QSuggest">智能建议</button>
+              <div class="field"><label>已保存规则集</label><select id="p0QProfile"></select></div>
+              <button class="btn soft sm" id="p0QLoadProfile">载入规则集</button>
+            </div>
+            <div class="table-wrap p0-rules-wrap" id="p0QRules"><div class="empty">添加规则或载入行业质量包。</div></div>
+            <div class="row-actions p0-actions">
+              <button class="btn soft sm" id="p0QAdd">+ 添加规则</button>
+              <button class="btn primary sm" id="p0QRun">运行质量检查</button>
+              <button class="btn ghost sm" id="p0QSave">保存规则集</button>
+            </div>
+            <div id="p0QResult" class="p0-result"></div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p0panel="jobs">
+          <div class="grid-2 p0-job-grid">
+            <div class="card">
+              <div class="card-head"><h3>定时产出</h3><span class="hint">连接 → 映射 → 数据集 → 质量检查</span></div>
+              <div class="p0-form-grid">
+                <div class="field"><label>任务名称</label><input id="p0JobName" placeholder="例如：每日销售清洗"></div>
+                <div class="field"><label>数据连接</label><select id="p0JobConn"></select></div>
+                <div class="field"><label>字段契约（可选）</label><select id="p0JobMap"></select></div>
+                <div class="field"><label>质量规则集（可选）</label><select id="p0JobQuality"></select></div>
+                <div class="field"><label>间隔（秒，最小 60）</label><input id="p0JobInterval" type="number" value="3600" min="60"></div>
+                <div class="field"><label>输出数据集名称</label><input id="p0JobDataset" placeholder="默认同任务名"></div>
+              </div>
+              <div class="row-actions p0-actions">
+                <button class="btn primary sm" id="p0JobSave">保存任务</button>
+                <button class="btn soft sm" id="p0JobRefresh">刷新日志</button>
+              </div>
+              <div id="p0JobMsg" class="p0-result"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>任务列表</h3><span class="hint" id="p0JobCount">0 个</span></div>
+              <div class="p0-list" id="p0JobList"><div class="empty">还没有定时任务。</div></div>
+            </div>
+          </div>
+          <div class="card p0-runs-card">
+            <div class="card-head"><h3>运行日志</h3><span class="hint">最近 50 次</span></div>
+            <div class="table-wrap compact" id="p0JobRuns"><div class="empty">运行任务后显示日志。</div></div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p0panel="reports">
+          <div class="card">
+            <div class="card-head"><h3>行业报表模板</h3><span class="hint">选一个数据集，一键生成带 KPI、透视和图表的多 Sheet Excel</span></div>
+            <div class="p0-toolbar">
+              <div class="field"><label>数据集</label><select id="p0ReportDataset"></select></div>
+              <button class="btn soft sm" id="p0ReportRefresh">刷新模板</button>
+            </div>
+            <div class="p0-report-grid" id="p0ReportGrid"><div class="empty">加载报表模板中…</div></div>
+            <div id="p0ReportResult" class="p0-result"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 P1 SEMANTIC LAYER -->
+      <section class="page" id="page-p1">
+        <div class="section-head">
+          <div>
+            <span class="step-tag">SEMANTIC / P1</span>
+            <h3>语义层与版本</h3>
+            <p>指标字典统一口径，场景快照留住版本，治理中心控制脱敏与审计。</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn soft" id="p1Reload"><svg><use href="#i-refresh"/></svg> 刷新</button>
+          </div>
+        </div>
+
+        <div class="p0-summary p1-summary" id="p1Summary">
+          <div class="p0-sum-item"><b id="p1CountMetrics">0</b><small>指标定义</small></div>
+          <div class="p0-sum-item"><b id="p1CountFormulas">0</b><small>公式模板</small></div>
+          <div class="p0-sum-item"><b id="p1CountScenarios">0</b><small>场景快照</small></div>
+          <div class="p0-sum-item"><b id="p1Role">owner</b><small>当前角色</small></div>
+        </div>
+
+        <div class="p0-tabs" id="p1Tabs">
+          <button class="p0-tab active" data-p1tab="metrics">指标词典</button>
+          <button class="p0-tab" data-p1tab="scenarios">场景版本</button>
+          <button class="p0-tab" data-p1tab="governance">治理与审计</button>
+          <button class="p0-tab" data-p1tab="addin">Excel 任务窗格</button>
+        </div>
+
+        <div class="p0-panel active" data-p1panel="metrics">
+          <div class="grid-2 p0-conn-grid">
+            <div class="card">
+              <div class="card-head"><h3>指标字典</h3><span class="hint" id="p1MetricHint">统一口径</span></div>
+              <div class="p1-toolbar">
+                <select id="p1MetricIndustry"></select>
+                <button class="btn soft sm" id="p1MetricLoad">载入指标</button>
+              </div>
+              <div class="p1-metric-list" id="p1MetricList"><div class="empty">载入指标字典。</div></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>当前数据评测</h3><span class="hint">只读计算</span></div>
+              <div class="p1-toolbar">
+                <select id="p1MetricDataset"></select>
+                <button class="btn primary sm" id="p1MetricEval">计算全部指标</button>
+              </div>
+              <div class="p1-eval-list" id="p1MetricEvalList"><div class="empty">选择一个数据集，计算指标值。</div></div>
+            </div>
+          </div>
+
+          <div class="card p1-formula-card">
+            <div class="card-head"><h3>DAX / Excel / Pandas 公式模板</h3><span class="hint">可复制到模型或模板</span></div>
+            <div class="p1-formula-list" id="p1FormulaList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>新建自定义指标</h3><span class="hint">公式只允许列名、数字与白名单函数</span></div>
+            <div class="p0-form-grid">
+              <div class="field"><label>指标名称</label><input id="p1MetricName" placeholder="例如：复购率"></div>
+              <div class="field"><label>所属行业</label><select id="p1MetricIndustryNew"></select></div>
+              <div class="field"><label>公式</label><input id="p1MetricFormula" placeholder="ratio(nunique(order_id), nunique(customer_id))"></div>
+              <div class="field"><label>显示单位</label><input id="p1MetricUnit" placeholder="% / ¥ / 单"></div>
+            </div>
+            <div class="row-actions p0-actions">
+              <button class="btn primary sm" id="p1MetricSave">保存指标</button>
+              <span class="hint" id="p1MetricSaveHint"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p1panel="scenarios">
+          <div class="grid-2 p0-conn-grid">
+            <div class="card">
+              <div class="card-head"><h3>创建场景快照</h3><span class="hint">不覆盖原始数据</span></div>
+              <div class="p1-toolbar">
+                <select id="p1ScenarioDataset"></select>
+              </div>
+              <div class="p0-form-grid">
+                <div class="field"><label>场景名称</label><input id="p1ScenarioLabel" placeholder="例如：预算版 / 实际版"></div>
+                <div class="field"><label>备注</label><input id="p1ScenarioNote" placeholder="可选"></div>
+              </div>
+              <div class="row-actions p0-actions">
+                <button class="btn primary sm" id="p1ScenarioSave">保存快照</button>
+              </div>
+              <div class="p0-result" id="p1ScenarioMsg"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>版本对比</h3><span class="hint" id="p1CompareHint">选择快照与当前数据集</span></div>
+              <div class="p0-toolbar">
+                <select id="p1CompareSnapshot"></select>
+                <select id="p1CompareDataset"></select>
+                <button class="btn soft sm" id="p1CompareRun">对比</button>
+              </div>
+              <div class="p1-compare" id="p1CompareResult"><div class="empty">先创建或选择一个场景快照。</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>已保存场景</h3><span class="hint">锁定后禁止删除</span></div>
+            <div class="p1-scenario-list" id="p1ScenarioList"><div class="empty">还没有场景快照。</div></div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p1panel="governance">
+          <div class="grid-2 p0-conn-grid">
+            <div class="card">
+              <div class="card-head"><h3>本地角色与脱敏</h3><span class="hint">只保存在本机</span></div>
+              <div class="p0-form-grid">
+                <div class="field"><label>当前角色</label><select id="p1SecurityRole"></select></div>
+                <div class="field"><label>导出水印</label><input id="p1Watermark" placeholder="DataForge · 本地分析"></div>
+              </div>
+              <div class="row-actions p0-actions">
+                <button class="btn soft sm" id="p1SecuritySave">保存治理设置</button>
+                <button class="btn soft sm" id="p1SecurityScan">扫描 PII</button>
+                <button class="btn primary sm" id="p1SecurityMask">脱敏并生成新数据集</button>
+              </div>
+              <div class="p1-pii-list" id="p1PiiList"><div class="empty">导入数据集后扫描姓名、电话、邮箱、身份证、银行卡、地址等字段。</div></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>操作审计</h3><span class="hint">最近 80 条</span></div>
+              <div class="p1-audit-list" id="p1AuditList"><div class="empty">暂无审计记录。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p0-panel" data-p1panel="addin">
+          <div class="card p1-addin-card">
+            <div class="card-head"><h3>Excel 任务窗格（Office Add-in 原型）</h3><span class="hint">本地服务</span></div>
+            <p>在 Excel 内打开侧边栏，把数据集指标、场景快照和治理状态带到工作表旁。它调用本机 DataForge 服务，不经过云端。</p>
+            <div class="p1-addin-steps">
+              <div><b>1</b> 启动本地 HTTPS：<code>python desktop/addin_server.py</code></div>
+              <div><b>2</b> 在 Excel「插入 → 加载项 → 我的加载项 → 上传」选择 <code>app/static/addin/manifest.xml</code></div>
+              <div><b>3</b> 打开任务窗格，读取指标或插入当前数据集摘要</div>
+            </div>
+            <div class="row-actions p0-actions">
+              <a class="btn primary sm" href="/static/addin/taskpane.html" target="_blank">在浏览器预览任务窗格</a>
+              <a class="btn soft sm" href="/static/addin/manifest.xml" target="_blank">查看清单</a>
+            </div>
+            <div class="p0-result">当前为本地原型：证书安装与 Excel 加载项注册需按 README 操作；不影响 Web/桌面版主流程。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 CLEAN -->
+      <section class="page" id="page-clean">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 04</span><h3>清洗与预处理</h3><p>保守自动清洗，所有步骤可审计、可回退。</p></div>
+          <div class="head-actions">
+            <button class="btn soft" id="cleanAutoBtn"><svg><use href="#i-spark"/></svg> 自动体检</button>
+            <button class="btn primary" id="cleanRunBtn"><svg><use href="#i-play"/></svg> 应用清洗</button>
+          </div>
+        </div>
+        <div class="grid-2 clean-grid">
+          <div class="card">
+            <div class="card-head"><h3>清洗规则</h3><span class="hint">默认只做低风险操作</span></div>
+            <div class="switch-list" id="cleanSwitches">
+              <label class="switch-row"><input type="checkbox" data-clean="normalize_headers"><span class="switch"></span><span><b>规范表头</b><small>去换行/空格、重名列自动编号</small></span></label>
+              <label class="switch-row"><input type="checkbox" data-clean="trim_text"><span class="switch"></span><span><b>去除首尾空格</b><small>清理文本字段两端的空白字符</small></span></label>
+              <label class="switch-row"><input type="checkbox" data-clean="empty_to_nan"><span class="switch"></span><span><b>空值标准化</b><small>空串、N/A、- 统一为缺失值</small></span></label>
+              <label class="switch-row"><input type="checkbox" data-clean="drop_empty_rows"><span class="switch"></span><span><b>删除全空行</b><small>整行都没有数据的记录</small></span></label>
+              <label class="switch-row"><input type="checkbox" data-clean="drop_duplicates"><span class="switch"></span><span><b>删除完全重复行</b><small>所有字段都相同的记录</small></span></label>
+            </div>
+            <div class="field">
+              <label>类型转换 <span class="hint">自动识别的文本→数值/日期</span></label>
+              <div class="chip-box" id="cleanTypeChips"></div>
+            </div>
+            <details class="adv">
+              <summary>高级：JSON 规则（缺失值 / 异常值 / 过滤 / 替换）</summary>
+              <textarea id="cleanJson" spellcheck="false" rows="10"></textarea>
+              <div class="row-actions"><button class="btn soft sm" id="cleanJsonApply">从 JSON 同步到规则</button></div>
+            </details>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>执行记录</h3><span class="hint" id="cleanStatus">等待运行</span></div>
+            <div class="clean-stats" id="cleanStats">
+              <div><b>—</b><small>清洗前</small></div><div><b>—</b><small>清洗后</small></div><div><b>—</b><small>删除行</small></div><div><b>—</b><small>步骤</small></div>
+            </div>
+            <div class="table-wrap compact" id="cleanLog"><div class="empty">运行清洗后显示每一步处理记录</div></div>
+            <div class="clean-preview-head"><h4>清洗后预览</h4><span class="hint">前 30 行</span></div>
+            <div class="table-wrap" id="cleanPreview"><div class="empty">暂无结果</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 PIVOT -->
+      <section class="page" id="page-pivot">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 05 · CORE</span><h3>数据透视</h3><p>拖不了的字段用多选代替：行、列、值三层自由组合，实时汇总。</p></div>
+          <div class="head-actions"><button class="btn primary" id="pivotRun"><svg><use href="#i-play"/></svg> 生成透视</button></div>
+        </div>
+        <div class="pivot-layout">
+          <div class="card pivot-controls">
+            <div class="field"><label>行维度 <span class="hint">可多选</span></label><select id="pivotRows" multiple size="5"></select></div>
+            <div class="field"><label>列维度 <span class="hint">可多选</span></label><select id="pivotCols" multiple size="5"></select></div>
+            <div class="field"><label>值字段 <span class="hint">数值列</span></label><select id="pivotValues" multiple size="5"></select></div>
+            <div class="field-row">
+              <div class="field"><label>聚合方式</label><select id="pivotAgg">
+                <option value="sum">求和</option><option value="mean">平均值</option><option value="count">计数</option>
+                <option value="nunique">去重计数</option><option value="median">中位数</option><option value="max">最大值</option><option value="min">最小值</option>
+              </select></div>
+              <div class="field"><label>日期粒度</label><select id="pivotGrain">
+                <option value="">不转换</option><option value="month">按月</option><option value="quarter">按季度</option><option value="year">按年</option><option value="week">按周</option><option value="day">按日</option>
+              </select></div>
+            </div>
+            <label class="check-line"><input type="checkbox" id="pivotMargins" checked> 显示总计行 / 列</label>
+            <div class="hint-box">提示：把日期字段放进「行维度」并选择日期粒度，可以直接做月度趋势透视。</div>
+          </div>
+          <div class="pivot-result">
+            <div class="metric-row" id="pivotMetrics"><div class="empty">生成后显示关键指标</div></div>
+            <div class="card"><div class="card-head"><h3>透视结果</h3><span class="hint" id="pivotShape">—</span></div><div class="table-wrap tall" id="pivotTable"><div class="empty">还没有透视结果</div></div></div>
+            <div class="card"><div class="card-head"><h3>快速图</h3><div class="head-actions"><button class="btn soft sm" id="pivotAdd">加入报告</button></div></div><div class="chart-holder" id="pivotChart"><div class="empty">生成透视后自动出图</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 MODEL -->
+      <section class="page" id="page-model">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 06</span><h3>多表模型与 SQL</h3><p>事实表 + 维表连接，自动生成 SQLite 数据库；对应 Excel 中的数据模型 / Power Pivot。</p></div>
+          <div class="head-actions">
+            <button class="btn soft" id="modelAutoBtn"><svg><use href="#i-spark"/></svg> 一键自动建模</button>
+            <button class="btn primary" id="modelJoinBtn"><svg><use href="#i-play"/></svg> 建立模型</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>1. 加入数据表</h3><span class="hint">可多选 CSV / XLSX</span></div>
+            <div class="dropzone slim" id="modelDrop">
+              <svg><use href="#i-db"/></svg><strong>添加事实表与维表</strong><span>例如：销售明细 + 区域维表 + 产品维表</span>
+              <input type="file" id="modelFile" multiple accept=".csv,.xlsx,.xlsm" hidden>
+              <button class="btn soft sm" id="modelUploadBtn">选择文件</button>
+            </div>
+            <div class="model-tables" id="modelTables"><div class="empty">还没有加入表</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>2. 定义关系</h3><button class="btn soft sm" id="relAdd"><svg><use href="#i-plus"/></svg> 添加关系</button></div>
+            <p class="muted">左表为多端（事实表），右表为一端（维表）。连接键需要同类型；系统会自动去重维表键，避免行数放大。</p>
+            <div id="relList"><div class="empty">先加入至少两张表，再添加关系</div></div>
+          </div>
+        </div>
+        <div class="grid-2" id="modelResult">
+          <div class="card"><div class="card-head"><h3>模型输出</h3><span class="hint" id="modelStatus">等待建立</span></div><div id="modelSummary" class="empty">建立后显示连接日志、匹配率与数据库结构</div></div>
+          <div class="card"><div class="card-head"><h3>SQL 查询</h3><span class="hint">只读 SELECT</span></div><div class="field"><label>数据库路径</label><input id="sqlPath" placeholder="建立模型后自动填入"></div><textarea id="sqlInput" class="code" spellcheck="false" rows="4">SELECT * FROM sales LIMIT 100</textarea><div class="row-actions"><button class="btn primary sm" id="sqlRun"><svg><use href="#i-play"/></svg> 运行查询</button><button class="btn soft sm" id="useJoinedBtn">用连接结果继续分析</button></div><div class="table-wrap compact" id="sqlResult"><div class="empty">查询结果会显示在这里</div></div></div>
+        </div>
+      </section>
+
+      <!-- 07 STATS -->
+      <section class="page" id="page-stats">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 07</span><h3>统计分析工具库</h3><p>21 个方法，覆盖描述、检验、回归、降维、聚类、时间序列、生存与 A/B。</p></div>
+          <div class="head-actions"><button class="btn primary" id="statsRun"><svg><use href="#i-play"/></svg> 运行分析</button></div>
+        </div>
+        <div class="stats-layout">
+          <div class="card stats-side">
+            <div class="field"><label>分析方法</label><select id="statsMethod"></select></div>
+            <div class="method-desc" id="statsDesc"></div>
+            <div id="statsParams" class="param-form"></div>
+            <div class="hint-box">方法会自动检查样本量、缺失值与前提条件；不满足时在结果中说明。</div>
+          </div>
+          <div class="stats-main">
+            <div id="statsResult" class="card"><div class="empty big">选择方法并运行，结果、解释与图表会显示在这里</div></div>
+            <div class="card"><div class="card-head"><h3>本次分析记录</h3><span class="hint" id="statsCount">0 项</span></div><div id="statsHistory"><div class="empty">运行后自动加入导出报告</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 OPTIMIZE -->
+      <section class="page" id="page-optimize">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 08</span><h3>优化与模拟</h3><p>线性 / 整数 / 非线性规划，以及蒙特卡洛模拟；参数即改即算。</p></div>
+          <div class="head-actions"><button class="btn primary" id="optRun"><svg><use href="#i-play"/></svg> 求解</button></div>
+        </div>
+        <div class="opt-layout">
+          <div class="opt-models" id="optModels"></div>
+          <div class="card opt-work">
+            <div class="card-head"><h3 id="optTitle">生产组合优化</h3><span class="type-badge" id="optType">线性规划</span></div>
+            <p class="muted" id="optDesc"></p>
+            <div class="field"><label>模型参数 JSON <span class="hint">可直接改数字 / 增删数组元素</span></label><textarea id="optJson" class="code" spellcheck="false" rows="16"></textarea></div>
+            <div class="row-actions"><button class="btn soft sm" id="optReset">恢复默认参数</button><span class="hint" id="optStatus">等待求解</span></div>
+          </div>
+          <div class="opt-result" id="optResult"><div class="card"><div class="empty big">选择模型并求解</div></div></div>
+        </div>
+      </section>
+
+      <!-- 09 CHART -->
+      <section class="page" id="page-chart">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 09</span><h3>可视化图表</h3><p>选字段 → 选图型 → 换主题。生成的图自动进入报告素材库。</p></div>
+          <div class="head-actions"><button class="btn primary" id="chartRun"><svg><use href="#i-play"/></svg> 生成图表</button></div>
+        </div>
+        <div class="chart-layout">
+          <div class="card chart-controls">
+            <div class="field-row"><div class="field"><label>图型</label><select id="chartKind">
+              <option value="bar">柱状图</option><option value="line">折线图</option><option value="area">面积图</option>
+              <option value="histogram">直方图</option><option value="scatter">散点图</option><option value="box">箱线图</option>
+              <option value="pie">饼图</option><option value="donut">环形图</option><option value="heatmap">相关性热力图</option><option value="pareto">帕累托图</option>
+            </select></div><div class="field"><label>聚合</label><select id="chartAgg"><option value="sum">求和</option><option value="mean">平均</option><option value="count">计数</option></select></div></div>
+            <div class="field"><label>X 字段 / 分类</label><select id="chartX"></select></div>
+            <div class="field"><label>Y 字段 / 数值 <span class="hint">可多选</span></label><select id="chartY" multiple size="4"></select></div>
+            <div class="field-row"><div class="field"><label>分组（散点可选）</label><select id="chartGroup"><option value="">不分组</option></select></div><div class="field"><label>主题</label><select id="chartTheme"></select></div></div>
+            <div class="field"><label>图表标题</label><input id="chartTitle" placeholder="留空自动生成"></div>
+            <div class="hint-box">推荐：分类字段做柱状/环形，日期字段做折线，两个数值字段做散点，多数值字段做热力图。</div>
+          </div>
+          <div class="chart-stage">
+            <div class="card chart-preview"><div class="card-head"><h3>预览</h3><span class="hint" id="chartHint">等待生成</span></div><div class="chart-holder big" id="chartPreview"><div class="empty">生成后显示图表</div></div></div>
+            <div class="card"><div class="card-head"><h3>推荐图表</h3><span class="hint">根据字段类型</span></div><div class="suggest-grid" id="chartSuggest"><div class="empty">导入数据后显示建议</div></div></div>
+            <div class="card"><div class="card-head"><h3>报告素材库</h3><span class="hint" id="chartCount">0 张</span></div><div class="gallery" id="chartGallery"><div class="empty">生成的图表会出现在这里</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 DOCS -->
+      <section class="page" id="page-docs">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 10 · DOC</span><h3>文档理解</h3><p>把 PDF / Word / PPT / Markdown 变成可检索、可提问的资料；本地优先，AI 可选。</p></div>
+          <div class="head-actions"><span class="ai-chip" id="aiChip">本地模式</span></div>
+        </div>
+        <div class="docs-layout">
+          <div class="card docs-side">
+            <div class="card-head"><h3>资料库</h3><span class="hint" id="docCount">0 份</span></div>
+            <div class="dropzone slim" id="docDrop">
+              <svg><use href="#i-file"/></svg><strong>拖入文档</strong><span>PDF / DOCX / PPTX / MD</span>
+              <input type="file" id="docInput" multiple accept=".pdf,.docx,.pptx,.md" hidden>
+              <button class="btn soft sm" id="docUploadBtn">选择文档</button>
+            </div>
+            <div class="doc-list" id="docList"><div class="empty">导入后显示文档</div></div>
+          </div>
+          <div class="docs-main">
+            <div class="card doc-reader">
+              <div class="card-head"><h3 id="docTitle">选择一份文档</h3><span class="hint" id="docMeta">—</span></div>
+              <div class="doc-text" id="docText"><div class="empty big">左侧导入 PDF、Word 或 Markdown，正文会显示在这里</div></div>
+            </div>
+            <div class="card doc-ask">
+              <div class="card-head"><h3>向文档提问</h3><span class="hint" id="docAiHint">未配置 AI 时使用本地检索</span></div>
+              <div class="ask-row">
+                <textarea id="docQuestion" rows="2" placeholder="例如：这份报告的核心结论、风险因素和下一步建议是什么？"></textarea>
+                <button class="btn primary" id="docAskBtn"><svg><use href="#i-send"/></svg> 提问</button>
+              </div>
+              <div class="doc-answer" id="docAnswer"><div class="empty">答案会显示在这里，并标注来源页/段落。</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 EXPORT -->
+      <section class="page" id="page-export">
+        <div class="section-head">
+          <div><span class="step-tag">STEP 11</span><h3>导出交付</h3><p>把当前分析组装成多 Sheet Excel 报告，或导出清洗后的 CSV。</p></div>
+          <div class="head-actions"><button class="btn primary" id="exportRun"><svg><use href="#i-download"/></svg> 生成 Excel 报告</button></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h3>报告设置</h3><span class="hint">封面 / 体检 / 清洗 / 透视 / 统计 / 优化 / 图表</span></div>
+            <div class="field"><label>报告标题</label><input id="exportTitle" value="数据分析报告"></div>
+            <div class="field"><label>备注（每行一条）</label><textarea id="exportNotes" rows="4" placeholder="例如：本报告基于 2025 年 11 月订单数据；异常值按 IQR 缩尾处理。"></textarea></div>
+            <div class="export-summary" id="exportSummary"></div>
+            <div class="row-actions"><button class="btn soft" id="downloadCsv"><svg><use href="#i-download"/></svg> 下载清洗后 CSV</button></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>交付结果</h3><span class="hint" id="exportStatus">尚未生成</span></div>
+            <div class="export-result" id="exportResult"><div class="empty big">生成后出现下载入口</div></div>
+            <div class="native-card">
+              <div><span class="step-tag">NATIVE</span><h4>Excel 原生模板</h4><p>含 Power Query、数据模型、模型透视、VBA 刷新按钮的 .xlsm 工作簿。</p></div>
+              <a class="btn soft sm" href="/static/template/Excel数据工作台.xlsm" download>下载模板</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="loading hidden" id="loading"><div class="spinner"></div><span id="loadingText">处理中…</span></div>
+
+<div class="modal hidden" id="helpModal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>使用说明</h3><button class="icon-btn" id="helpClose">×</button></div>
+    <div class="modal-body">
+      <p><b>一条完整流水线：</b>导入 → 清洗（自动体检 + 可审计规则）→ 透视（行/列/值）→ 多表模型 / 统计 / 优化 → 图表 → Excel 报告。</p>
+      <p><b>数据在哪：</b>上传文件保存在本机 <code>数据/运行数据/</code>；清洗结果会生成新的数据集，原始数据不被覆盖。</p>
+      <p><b>Excel 原生模板：</b>下载 .xlsm 后，在 Excel 365 中点击「刷新全部」；Power Query、数据模型、模型透视和 VBA 按钮均已内置。首次打开如提示启用内容，请选择启用。</p>
+      <p><b>统计前提：</b>t 检验 / ANOVA 的正态性与方差齐性可用「正态性检验」「方差齐性检验」先检查；不满足时优先看非参数检验结果。</p>
+      <p><b>优化参数：</b>JSON 中数组长度即变量个数；运输模型要求总供应 = 总需求；蒙特卡洛模拟次数 100–200000。</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="pathModal">
+  <div class="modal-box path-modal">
+    <div class="modal-head"><h3>工作路径</h3><button class="icon-btn" id="pathClose">×</button></div>
+    <div class="modal-body">
+      <p class="muted">工作路径用于“扫描整个文件夹”：系统会递归识别其中的表格与文档，自动建立数据集、文档库，并推断多表关系。</p>
+      <div class="field"><label>文件夹路径</label><input id="pathInput" placeholder="例如 D:\项目\2025Q4 数据"></div>
+      <div class="row-actions">
+        <button class="btn soft" id="pathBrowse"><svg><use href="#i-folder"/></svg> 浏览本机</button>
+        <button class="btn primary" id="pathSave"><svg><use href="#i-check"/></svg> 保存路径</button>
+        <button class="btn soft" id="pathScan"><svg><use href="#i-spark"/></svg> 扫描并导入</button>
+      </div>
+      <div class="path-status" id="pathStatus">尚未设置工作路径</div>
+      <div class="folder-result hidden" id="pathResult"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/p0.js') }}"></script>
+<script src="{{ url_for('static', filename='js/p1.js') }}"></script>
+</body>
+</html>
+
+

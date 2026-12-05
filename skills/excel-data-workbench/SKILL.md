@@ -19,15 +19,15 @@ description: 用本地 DataForge 工作台处理 Excel/CSV 数据：导入体检
 优先双击桌面版（不需要 Python）：
 
 ```text
-dist\DataForge\DataForge.exe
+软件\安装包\DataForge-Setup-1.2.1.exe
 ```
 
-或解压 `dist\DataForge-portable.zip` 后运行。桌面版会启动本地服务并打开原生窗口；工作区在 `%LOCALAPPDATA%\DataForge`，顶部「Excel 模板」按钮用 Microsoft Excel 打开内置 `.xlsm`。
+或解压 `软件\安装包\DataForge-portable.zip` 后运行。桌面版会启动本地服务并打开原生窗口；工作区在 `%LOCALAPPDATA%\DataForge`，顶部「Excel 模板」按钮用 Microsoft Excel 打开内置 `.xlsm`。
 
 开发/脚本模式：
 
 ```bat
-cd /d <克隆目录>
+cd /d <克隆目录>\软件\源码
 start_workbench.bat
 ```
 
@@ -58,13 +58,13 @@ Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5000/api/health
 9. **工作路径**：`GET/POST /api/settings {"work_path":"..."}` 保存；`POST /api/settings/browse` 打开本机目录选择器。
 10. **文档**：`POST /api/doc/upload`（`files`）→ `GET /api/docs` → `GET /api/doc/<id>` → `POST /api/doc/ask {"doc_id","question"}`；`GET /api/ai/status` 查看本地/AI 模式。
 11. **导出**：`POST /api/export`，下载 `download_url`。
-12. 报告输出在 `ROOT/workspace/exports/`，数据集缓存 `ROOT/workspace/datasets/`，文档在 `ROOT/workspace/docs/`。
+12. 报告输出在 `数据/运行数据/exports/`，数据集缓存 `数据/运行数据/datasets/`，文档在 `数据/运行数据/docs/`。
 
 所有写操作返回 `{ok:true,...}`；失败返回 `{ok:false,error:"..."}` 与 4xx/5xx。
 
 ## 行业样例库
 
-`POST /api/sample {"file":"..."}` 加载单表；`POST /api/sample/pack {"pack":"retail"}` 加载六组多表包（事实+维表、自动关系、SQLite）。UI 导入页右侧两列卡片，多表卡会自动跳到模型页。完整字段、口径和关系见 `samples/README.md`。
+`POST /api/sample {"file":"..."}` 加载单表；`POST /api/sample/pack {"pack":"retail"}` 加载六组多表包（事实+维表、自动关系、SQLite）。UI 导入页右侧两列卡片，多表卡会自动跳到模型页。完整字段、口径和关系见 `数据/README.md`。
 
 | 样例 | 行数 | 主要用途 |
 |---|---:|---|
@@ -79,7 +79,7 @@ Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5000/api/health
 | `finance_transactions.csv` + `finance_accounts.csv` | 900 + 10 | 财务预算/科目（`account_id`） |
 | `marketing_daily.csv` + `marketing_campaigns.csv` | 365 + 12 | 营销 ROI（`campaign_id`） |
 
-重新生成：`python samples\generate_industry_pack.py`（seed 20251201，全部合成数据）。生成新行业包时使用 `skills/industry-dataset-generator/SKILL.md`。
+重新生成：`python 数据\generate_industry_pack.py`（seed 20251201，全部合成数据）。生成新行业包时使用 `skills/industry-dataset-generator/SKILL.md`。
 
 ## P0 数据底座
 
@@ -108,9 +108,9 @@ POST /api/report/build                 # {"dataset_id","template_id"}
 {"name":"接口","type":"api","config":{"url":"https://example.com/api/orders","records_path":"data.items","timeout":20}}
 ```
 
-任务执行链：`run_connection` → 可选 `apply_mapping` → `save_dataset` → 可选 `run_quality`；质量 high 问题将状态置 `blocked`，异常置 `failed`，每次运行写 `workspace/job_runs.json`。调度器在首次请求后启动，每 5 秒检查，最小间隔 60 秒。
+任务执行链：`run_connection` → 可选 `apply_mapping` → `save_dataset` → 可选 `run_quality`；质量 high 问题将状态置 `blocked`，异常置 `failed`，每次运行写 `数据/运行数据/job_runs.json`。调度器在首次请求后启动，每 5 秒检查，最小间隔 60 秒。
 
-报表模板：`sales`、`medical`、`internet`、`finance`；生成的文件在 `workspace/exports/`，返回 `download_url`。字段不足时自动降级为通用摘要，不报错。
+报表模板：`sales`、`medical`、`internet`、`finance`；生成的文件在 `数据/运行数据/exports/`，返回 `download_url`。字段不足时自动降级为通用摘要，不报错。
 
 ## P1 语义层与治理
 
@@ -130,7 +130,7 @@ GET  /api/security/audit              # 审计日志
 - 指标公式只允许列名、数字、统计函数白名单；`owner`/`analyst`/`viewer` 中 viewer 的写操作返回 403。
 - 场景快照含 fingerprint、schema、缺失/重复与数值统计；锁定后不可删除；对比返回行数/列变化与数值 diff。
 - PII 扫描覆盖姓名、电话、邮箱、身份证、银行卡、地址；数字型电话/证件也识别，返回脱敏样例。
-- 导出报告页脚自动写 `security.watermark()`；报告写入 `workspace/exports/`。
+- 导出报告页脚自动写 `security.watermark()`；报告写入 `数据/运行数据/exports/`。
 
 Excel 任务窗格：桌面版自动在 `https://localhost:5443` 启动 HTTPS；源码版运行 `python desktop/addin_server.py`，再在 Excel「插入 → 加载项 → 我的加载项 → 上传」选择 `app/static/addin/manifest.xml`。任务窗格可读取数据集、计算指标并插入摘要。
 
@@ -226,7 +226,7 @@ Excel 任务窗格：桌面版自动在 `https://localhost:5443` 启动 HTTPS；
 - 模板数据：`ROOT/app/static/template/data/`
 - 修改模板页版式/文案后必须重建；构建结束会保存并重开校验 3 表/2 关系/5 度量/透视/VBA。
 - 本机 Solver 通过注册表 `HKCU\Software\Microsoft\Office\16.0\Excel\Options` 的 `OPEN`（`/R "...\SOLVER.XLAM"`）启用；VBA 的 `SolveProduction` 遍历 `AddIns` 匹配 `SOLVER`，不要用 `AddIns("Solver Add-in")` 直接索引。
-- “设置工作路径”在 Excel 端通过改写 `WorkbookQuery.Formula` 中三条 `File.Contents("...")` 的根路径实现，随后 `RefreshAll`；Web 端保存到 `workspace/settings.json`，扫描用 `/api/folder/scan`。
+- “设置工作路径”在 Excel 端通过改写 `WorkbookQuery.Formula` 中三条 `File.Contents("...")` 的根路径实现，随后 `RefreshAll`；Web 端保存到 `数据/运行数据/settings.json`，扫描用 `/api/folder/scan`。
 - 模型透视必须用 `CubeFields`，不能用 `PivotFields`；OLAP 的 `PivotCache.RecordCount=0` 正常。
 - 模型表名由 Excel 自动生成为 `查询`/`查询 1`，不要依赖名称，按 `SourceWorkbookConnection.Name` 映射。
 - DAX 度量名用 ASCII（`TotalSales`），中文名通过透视字段 Caption 或表格显示名列。
@@ -281,11 +281,11 @@ node --check app\static\js\p1.js
 - `Connections.Add2` 挂起：不要用 `Excel.CurrentWorkbook()` 作为模型查询源，改用外部 CSV。
 - `AddDataField` 远程过程调用失败：确认 M 查询里数值列已 `Table.TransformColumnTypes`，否则 SUM 度量会失败。
 - 模板构建报 `VBProject` 不可访问：临时设置 `HKCU\Software\Microsoft\Office\16.0\Excel\Security\AccessVBOM=1`，构建后恢复。
-- 端口 5000 被占用：先关掉旧的 `python app/server.py` 进程，或改 `start_workbench.py` 端口。
+- 端口 5000 被占用：先关掉旧的 `start_workbench.py` 进程，或改 `start_workbench.py` 端口。
 
 ## 输出约定
 
 - 回答用户时给出：使用的数据、关键数字、图表/报告路径、数据截止时间、已知限制。
-- 不把原始数据或报告写到项目外；默认输出 `workspace/exports/` 或 `output/`。
-- `samples/data/` 只放合成/脱敏数据；新增行业包按 `skills/industry-dataset-generator/SKILL.md` 生成并更新 `samples/README.md`，不要覆盖既有基础样例。
+- 不把原始数据或报告写到项目外；默认输出 `数据/运行数据/exports/` 或 `output/`。
+- `数据/样例数据/` 只放合成/脱敏数据；新增行业包按 `skills/industry-dataset-generator/SKILL.md` 生成并更新 `数据/README.md`，不要覆盖既有基础样例。
 - 不修改 `examples/` 下的既有 SAS 示例，除非用户明确要求。

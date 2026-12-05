@@ -1,17 +1,18 @@
 # Runtime data / generated outputs
-workspace/*
-!workspace/.gitkeep
+数据/运行数据/*
+!数据/运行数据/.gitkeep
 output/
-app/static/generated/
+软件/源码/app/static/generated/
 
 # Build artifacts
-build/
-dist/
+软件/源码/build/
+软件/源码/dist/
+软件/安装包/
 *.spec
 *.exe
 *.msi
 *.zip
-!portfolio/downloads/DataForge-source-1.2.1.zip
+!演示素材/网页作品集/downloads/DataForge-source-1.2.1.zip
 
 # Python
 __pycache__/

@@ -27,10 +27,10 @@ description: 为 DataForge/Excel 工作台生成可复用的多行业合成数�
 ## 目录与元数据
 
 ```text
-samples/
-  generate_industry_pack.py
+数据/
+  生成脚本/generate_industry_pack.py
   README.md
-  data/
+  样例数据/
     retail_sales.csv
     retail_stores.csv
     retail_products.csv
@@ -51,19 +51,20 @@ samples/
 
 ## 生成流程
 
-1. 在 `samples/generate_industry_pack.py` 里用 `numpy.random.default_rng(SEED)`，不要用全局随机。
+1. 在 `数据/生成脚本/generate_industry_pack.py` 里用 `numpy.random.default_rng(SEED)`，不要用全局随机。
 2. 先造维表（8–15 行），再造事实表（300–1000 行）；事实表外键从维表主键采样。
 3. 金额用 `unit_price * units * (1-discount)` 生成，成本和利润保持可解释关系；日期覆盖 6–12 个月。
 4. 造少量业务异常（退款、缺货、异常大额、满意度低），但不要破坏主键/关系。
 5. 脏数据版本只对干净事实表做变换：重复 3–5 行、首尾空格、日期混格式、金额加“元”/千分位、少量缺失和异常值。
-6. 重新生成后更新 `industry_pack.json`、`samples/README.md` 和 `app/server.py` 的 `SAMPLES`。
-7. 不要把生成文件放进 `workspace/`；`workspace/` 是运行时缓存。
+6. 重新生成后更新 `industry_pack.json`、`数据/README.md` 和 `软件/源码/app/server.py` 的 `SAMPLES`。
+7. 不要把生成文件放进 `数据/运行数据/`；`数据/运行数据/` 是运行时缓存。
 
 ## 验证
 
 ```bat
 cd /d <克隆目录>
-python samples\generate_industry_pack.py
+python 数据\生成脚本\generate_industry_pack.py
+cd 软件\源码
 python -m unittest tests.test_engine -q
 ```
 
@@ -72,7 +73,7 @@ python -m unittest tests.test_engine -q
 ```python
 import pandas as pd
 from engine.modeling import infer_relationships
-tables = {n: pd.read_csv(f"samples/data/{n}") for n in
+tables = {n: pd.read_csv(f"数据/样例数据/{n}") for n in
           ["retail_sales.csv", "retail_stores.csv", "retail_products.csv"]}
 rels, base = infer_relationships(tables)
 print(base, rels)   # 期望 2 条、match_rate=1.0
@@ -87,7 +88,7 @@ print(base, rels)   # 期望 2 条、match_rate=1.0
 
 ## 现有样例
 
-六组行业包：零售（含脏数据）、医疗、SaaS、制造、财务、营销；加原有商业、医药临床、互联网漏斗，共 11 个 UI 样例。详见 `samples/README.md`。
+六组行业包：零售（含脏数据）、医疗、SaaS、制造、财务、营销；加原有商业、医药临床、互联网漏斗，共 11 个 UI 样例。详见 `数据/README.md`。
 
 ## 排错
 
