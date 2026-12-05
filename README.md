@@ -19,6 +19,18 @@
 
 ---
 
+## 网页版作品集
+
+`portfolio/` 是可直接用于简历/面试的单页作品集：三个可复现案例、11 张功能截图、架构、能力证据、简历条目和轻量下载。页面不依赖 CDN/外部字体，数据全部来自合成样例。
+
+```powershell
+python -m http.server 8080 --directory portfolio
+```
+
+打开 <http://127.0.0.1:8080/>。上线前在 `portfolio/config.js` 填入姓名、GitHub、Releases 和邮箱；留空字段会自动隐藏。部署与内容维护见 [portfolio/README.md](portfolio/README.md)，数字口径见 [portfolio/METRICS.md](portfolio/METRICS.md)。
+
+---
+
 ## 0. 桌面版（双击运行，推荐）
 
 不装 Python、不敲命令，任选一种：
