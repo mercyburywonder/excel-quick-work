@@ -11,6 +11,7 @@ dist/
 *.exe
 *.msi
 *.zip
+!portfolio/downloads/DataForge-source-1.2.1.zip
 
 # Python
 __pycache__/
