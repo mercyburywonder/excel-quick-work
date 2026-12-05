@@ -50,8 +50,8 @@ window.PORTFOLIO_CONFIG = {
 ## 下载文件
 
 - `downloads/DataForge-template-1.2.1.xlsm`：Excel 模板，约 550 KB。
-- `downloads/DataForge-source-1.2.1.zip`：源码包，约 1.6 MB。
-- `downloads/SHA256SUMS.txt`：安装包/便携包校验值。
+- `downloads/DataForge-source-1.2.1.zip`：源码包，约 0.65 MB。
+- `downloads/SHA256SUMS.txt`：模板与源码包校验值。
 
 Windows 安装包和便携包体积较大，不放在网页仓库里，建议放到 GitHub Releases，并在 `config.js` 填入 `releases` 链接。
 
