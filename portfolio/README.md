@@ -57,14 +57,14 @@ Windows 安装包和便携包体积较大，不放在网页仓库里，建议放
 
 ## 发布到 GitHub Pages
 
-推荐把 `portfolio/` 作为独立静态站点：
+仓库已带 `.github/workflows/pages.yml`，会把 `portfolio/` 作为静态站发布：
 
-1. 新建仓库，把 `portfolio/` 里的内容放到仓库根目录。
-2. Settings → Pages → Build and deployment → Deploy from a branch。
-3. Branch 选 `main`，目录选 `/ (root)`。
+1. 推送到 GitHub 仓库的 `main` 分支。
+2. Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
+3. 运行一次 `Publish portfolio` workflow（或再推一次）。
 4. 打开 `https://<账号>.github.io/<仓库>/`。
 
-如果使用 DataForge 主仓库，也可以把 `portfolio/` 的内容复制到 `docs/`，然后把 Pages 源设为 `main /docs`。
+也可以用传统方式：把 `portfolio/` 内容放到仓库根目录或 `docs/`，Pages 源选对应目录。
 
 ## 内容维护
 
